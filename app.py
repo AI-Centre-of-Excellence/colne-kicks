@@ -78,7 +78,7 @@ def shop_details():
 
 def has_stock(product, quantity):
     """Do we have enough pairs to sell this many?"""
-    return product["stock"] >= quantity
+    return product["stock"] > 0
 
 
 def order_totals(lines):
@@ -88,7 +88,7 @@ def order_totals(lines):
     so the VAT is the part of the total that goes to HMRC.
     """
     subtotal = sum(price * quantity for price, quantity in lines)
-    total = subtotal
+    total = round(subtotal * (1 + VAT_RATE))
     vat = round(total * VAT_RATE / (1 + VAT_RATE))
     return total, vat
 
@@ -154,7 +154,7 @@ def drop_pairs_bought(conn, email):
 
 def place_drop_order(conn, name, email, product_id):
     """Buy one pair from a limited release."""
-    if drop_pairs_bought(conn, email) >= DROP_LIMIT:
+    if drop_pairs_bought(conn, email) > DROP_LIMIT:
         raise CheckoutError("Sorry, this drop is limited to one pair per customer.")
     return place_order(conn, name, email, {product_id: 1})
 
