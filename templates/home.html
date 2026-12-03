@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_parts.html" import product_card %}
+{% from "_shoe.html" import shoe %}
+{% block title %}Authenticated trainers, Colchester{% endblock %}
+{% block content %}
+
+{% if drop %}
+{% set p = drop.pair %}
+<section class="hero" aria-labelledby="drop-title">
+  <div class="wrap">
+    <div class="hero-copy">
+      {% if drop.left > 0 %}<span class="status live">Drop live now</span>
+      {% else %}<span class="status over">Drop sold out</span>{% endif %}
+      <h1 id="drop-title" class="hero-title display">{{ p.model }} <em>{{ p.colourway | replace(" (Limited)", "") }}</em></h1>
+      <p class="hero-lead">A limited {{ p.brand }} release in UK sizes {{ drop.pairs[0].uk_size | size }} to {{ drop.pairs[-1].uk_size | size }}. {{ drop_limit }} pair per customer, so more real fans get a pair.</p>
+      <div class="hero-facts">
+        <span><strong class="money">{{ p.price_pence | money }}</strong></span>
+        <span class="badge ink">{{ drop_limit }} pair per customer</span>
+        <span class="badge ok">Authenticated</span>
+      </div>
+      <div class="hero-stock">
+        <span>{{ drop.left }} of {{ drop.total }} pairs left</span>
+        <div class="meter" aria-hidden="true"><span style="width: {{ (100 * drop.left / drop.total) | round | int if drop.total else 0 }}%"></span></div>
+      </div>
+      <div class="hero-actions">
+        {% if drop.left > 0 %}<a class="button accent" href="{{ url_for('drops') }}">Enter the drop</a>
+        {% else %}<a class="button accent" href="{{ url_for('drops') }}">See the drop</a>{% endif %}
+        <a class="button ghost" href="{{ url_for('catalogue') }}">Shop all trainers</a>
+      </div>
+    </div>
+    <div class="hero-art" data-word="{{ p.colourway | replace(' (Limited)', '') }}">{{ shoe(p) }}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section wrap" aria-labelledby="new-in">
+  <div class="section-head">
+    <div>
+      <h2 id="new-in" class="display">New in</h2>
+      <p>The latest pairs through authentication, ready to ship.</p>
+    </div>
+    <a class="text-link" href="{{ url_for('catalogue') }}">Shop all trainers</a>
+  </div>
+  <div class="grid four">
+    {% for p in new_in %}{{ product_card(p) }}{% endfor %}
+  </div>
+</section>
+
+{% if trending %}
+<section class="section wrap" aria-labelledby="trending">
+  <div class="section-head">
+    <div>
+      <h2 id="trending" class="display">Trending</h2>
+      <p>Most bought in the last 7 days, still in stock.</p>
+    </div>
+    <a class="text-link" href="{{ url_for('catalogue') }}">Shop all trainers</a>
+  </div>
+  <div class="grid four">
+    {% for p in trending %}{{ product_card(p) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

@@ -1,26 +1,70 @@
 {% extends "base.html" %}
+{% from "_shoe.html" import shoe %}
 {% block title %}Drops{% endblock %}
 {% block content %}
-<h1>Next drop: Nike Dunk Low "Colne Blue"</h1>
-<p class="lead">Limited release. Saturday 10:00. Only {{ limit }} pair per customer.</p>
-<div class="grid">
-  {% for p in pairs %}
-  <div class="card">
-    <div class="brand">{{ p.brand }}</div>
-    <div class="model">{{ p.model }}</div>
-    <div class="row"><span>UK {{ p.uk_size | size }}</span><strong>{{ p.price_pence | money }}</strong></div>
-    {% if p.stock > 0 %}
-    <form class="form" method="post" action="{{ url_for('drop_checkout') }}">
-      <input type="hidden" name="product_id" value="{{ p.id }}">
-      <label>Name <input name="name" required></label>
-      <label>Email <input name="email" type="email" required></label>
-      <button class="button" type="submit">Buy now</button>
-    </form>
-    <div class="muted">{{ p.stock }} left</div>
-    {% else %}
-    <div class="badge out">Sold out</div>
-    {% endif %}
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Drops</p>
+      <h1 class="display">Limited releases</h1>
+      <p>Small runs, sold at retail price. {{ drop_limit }} pair per customer, so more real fans get a pair.</p>
+    </div>
   </div>
-  {% endfor %}
+
+  {% if drop %}
+  {% set p = drop.pair %}
+  <article class="release" aria-labelledby="release-title">
+    <div class="hero-art release-art" data-word="{{ p.colourway | replace(' (Limited)', '') }}">{{ shoe(p) }}</div>
+
+    <div class="release-info">
+      {% if drop.left > 0 %}<span class="status live">Live now</span>
+      {% else %}<span class="status over">Sold out</span>{% endif %}
+      <div>
+        <p class="eyebrow">{{ p.brand }} · Limited release</p>
+        <h2 id="release-title" class="release-title display">{{ p.model }} <em>{{ p.colourway | replace(" (Limited)", "") }}</em></h2>
+      </div>
+      <div class="price">
+        <strong class="money">{{ p.price_pence | money }}</strong>
+        <span class="muted">including VAT</span>
+      </div>
+      <div class="rules">
+        <span class="badge ink">{{ drop_limit }} pair per customer</span>
+        <span class="badge ok">Every pair authenticated</span>
+        <span class="badge line">Deadstock</span>
+      </div>
+      <div class="hero-stock">
+        <span>{{ drop.left }} of {{ drop.total }} pairs left</span>
+        <div class="meter" aria-hidden="true"><span style="width: {{ (100 * drop.left / drop.total) | round | int if drop.total else 0 }}%"></span></div>
+      </div>
+
+      {% if drop.left > 0 %}
+      <form class="form" method="post" action="{{ url_for('drop_checkout') }}">
+        <fieldset class="sizes">
+          <legend>Choose your UK size</legend>
+          {% for pair in drop.pairs %}
+          <label class="size-option">
+            <input type="radio" name="product_id" value="{{ pair.id }}" required {% if pair.stock == 0 %}disabled{% endif %}>
+            <span><strong>UK {{ pair.uk_size | size }}</strong><small>{% if pair.stock == 0 %}Sold out{% else %}{{ pair.stock }} left{% endif %}</small></span>
+          </label>
+          {% endfor %}
+        </fieldset>
+        <div class="pair">
+          <label>Full name <input name="name" autocomplete="name" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <button class="button accent block" type="submit">Buy now · {{ p.price_pence | money }}</button>
+      </form>
+      {% else %}
+      <p>Every pair has gone. Thank you to everyone who took part.</p>
+      <a class="button" href="{{ url_for('catalogue') }}">Shop all trainers</a>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+  <div class="empty">
+    <p>There is no drop on right now.</p>
+    <a class="button" href="{{ url_for('catalogue') }}">Shop all trainers</a>
+  </div>
+  {% endif %}
 </div>
 {% endblock %}

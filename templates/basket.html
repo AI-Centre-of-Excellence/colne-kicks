@@ -1,21 +1,59 @@
 {% extends "base.html" %}
-{% block title %}Basket{% endblock %}
+{% from "_shoe.html" import shoe %}
+{% block title %}Your bag{% endblock %}
 {% block content %}
-<h1>Your basket</h1>
-{% if items %}
-<table class="table">
-  <tr><th>Trainer</th><th>UK size</th><th>Quantity</th><th>Price</th></tr>
-  {% for p, q in items %}
-  <tr><td>{{ p.brand }} {{ p.model }} – {{ p.colourway }}</td><td>{{ p.uk_size | size }}</td><td>{{ q }}</td><td>{{ (p.price_pence * q) | money }}</td></tr>
-  {% endfor %}
-  <tr class="total"><td colspan="3">Total (including VAT of {{ vat | money }})</td><td>{{ total | money }}</td></tr>
-</table>
-<form class="form" method="post" action="{{ url_for('checkout') }}">
-  <label>Name <input name="name" required></label>
-  <label>Email <input name="email" type="email" required></label>
-  <button class="button" type="submit">Pay {{ total | money }}</button>
-</form>
-{% else %}
-<p>Your basket is empty. <a href="{{ url_for('catalogue') }}">Find some trainers.</a></p>
-{% endif %}
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1 class="display">Your bag</h1>
+    </div>
+  </div>
+
+  {% if items %}
+  {% set pairs = session.basket.values() | sum %}
+  <div class="bag-layout">
+    <ul class="lines">
+      {% for p, q in items %}
+      <li class="line-item">
+        <div class="thumb">{{ shoe(p, decorative=True) }}</div>
+        <div>
+          <p class="eyebrow">{{ p.brand }}</p>
+          <h3><a href="{{ url_for('product_page', product_id=p.id) }}">{{ p.model }}</a></h3>
+          <p class="details">{{ p.colourway }} · UK {{ p.uk_size | size }} · {{ p.condition | condition }}</p>
+          <p class="details">Quantity {{ q }}{% if q > 1 %} × {{ p.price_pence | money }}{% endif %}</p>
+        </div>
+        <p class="line-price money">{{ (p.price_pence * q) | money }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <aside class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Order summary</h2>
+      <dl class="sums">
+        <div><dt>{{ pairs }} {{ "pair" if pairs == 1 else "pairs" }}</dt><dd>{{ total | money }}</dd></div>
+        {% if total >= free_delivery_pence %}<div><dt>UK delivery</dt><dd>Free</dd></div>{% endif %}
+        <div><dt>Includes VAT at 20%</dt><dd>{{ vat | money }}</dd></div>
+        <div class="total"><dt>Total</dt><dd>{{ total | money }}</dd></div>
+      </dl>
+      {% if total < free_delivery_pence %}
+      <p class="hint">Spend {{ (free_delivery_pence - total) | money }} more for free UK delivery.</p>
+      {% endif %}
+      <form class="form" method="post" action="{{ url_for('checkout') }}">
+        <label>Full name <input name="name" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <button class="button accent block" type="submit">Pay {{ total | money }}</button>
+      </form>
+      <p class="hint">Prices include VAT. Every pair is checked before it ships.</p>
+    </aside>
+  </div>
+  {% else %}
+  <div class="empty">
+    <p>Your bag is empty. Find a pair in your size, or see what is in the current drop.</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('catalogue') }}">Shop all trainers</a>
+      <a class="button ghost" href="{{ url_for('drops') }}">See the drop</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
 {% endblock %}

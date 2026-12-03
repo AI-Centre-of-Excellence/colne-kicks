@@ -1,24 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Shop{% endblock %}
+{% from "_parts.html" import product_card %}
+{% block title %}Shop all trainers{% endblock %}
 {% block content %}
-<h1>Trainers</h1>
-<p class="lead">Pre-owned and new trainers, checked by our team in Colchester.</p>
-<div class="grid">
-  {% for p in products %}
-  <a class="card" href="{{ url_for('product_page', product_id=p.id) }}">
-    <div class="brand">{{ p.brand }}</div>
-    <div class="model">{{ p.model }}</div>
-    <div class="muted">{{ p.colourway }}</div>
-    <div class="row">
-      <span>UK {{ p.uk_size | size }}</span>
-      <span>{{ p.condition }}</span>
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Shop</p>
+      <h1 class="display">All trainers</h1>
+      <p>New and pre-owned pairs from Nike, Adidas, New Balance and Asics. Every pair is checked by our team in Colchester.</p>
     </div>
-    <div class="row">
-      <strong>{{ p.price_pence | money }}</strong>
-      {% if p.authenticated %}<span class="badge ok">Authenticated</span>{% endif %}
-    </div>
-    {% if p.stock == 0 %}<div class="badge out">Sold out</div>{% endif %}
-  </a>
-  {% endfor %}
+    <p class="muted">{{ products | length }} pairs</p>
+  </div>
+  <div class="grid">
+    {% for p in products %}{{ product_card(p) }}{% endfor %}
+  </div>
 </div>
 {% endblock %}

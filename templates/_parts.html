@@ -1,0 +1,32 @@
+{# Small pieces used on more than one page. #}
+{% from "_shoe.html" import shoe %}
+
+{% macro tick() %}
+<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.3l2.3 2.2 4.7-4.8" fill="none" style="stroke: var(--white)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{% endmacro %}
+
+{% macro auth_badge(p) %}
+{% if p.authenticated %}<span class="badge ok">{{ tick() }} Authenticated</span>
+{% else %}<span class="badge wait">Awaiting check</span>{% endif %}
+{% endmacro %}
+
+{# One pair in a grid of products. #}
+{% macro product_card(p) %}
+<a class="card{% if p.stock == 0 %} is-sold-out{% endif %}" href="{{ url_for('product_page', product_id=p.id) }}">
+  <div class="card-image">
+    {{ shoe(p, decorative=True) }}
+    <span class="badge line">{{ p.condition | condition }}</span>
+    {% if p.stock == 0 %}<span class="sold-out">Sold out</span>{% endif %}
+  </div>
+  <div class="card-body">
+    <p class="card-brand">{{ p.brand }}</p>
+    <h3 class="card-model">{{ p.model }}</h3>
+    <p class="card-colour">{{ p.colourway }}</p>
+    <div class="card-meta">
+      <span class="card-size">UK {{ p.uk_size | size }}</span>
+      <span class="card-price money">{{ p.price_pence | money }}</span>
+    </div>
+    <div class="card-check">{{ auth_badge(p) }}</div>
+  </div>
+</a>
+{% endmacro %}

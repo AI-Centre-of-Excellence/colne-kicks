@@ -1,38 +1,86 @@
 {% extends "base.html" %}
 {% block title %}Staff dashboard{% endblock %}
+{% block body_class %}staff{% endblock %}
+{% block header %}
+<header class="staff-bar">
+  <div class="wrap">
+    <div><a class="wordmark" href="{{ url_for('dashboard') }}">Colne <b>Kicks</b></a><span class="tag">Back office</span></div>
+    <nav aria-label="Staff">
+      <span class="staff-user">Logged in as {{ session.staff }}</span>
+      <a href="{{ url_for('home') }}">View shop</a>
+      <a href="{{ url_for('staff_logout') }}">Log out</a>
+    </nav>
+  </div>
+</header>
+{% endblock %}
+{% block footer %}{% endblock %}
 {% block content %}
-<h1>Staff dashboard</h1>
-<p class="muted">Logged in as {{ session.staff }} · <a href="{{ url_for('staff_logout') }}">Log out</a></p>
-<div class="stats">
-  <div class="stat"><span>Orders, last 30 days</span><strong>{{ stats.orders }}</strong></div>
-  <div class="stat"><span>Revenue, last 30 days</span><strong>{{ stats.revenue | money }}</strong></div>
-  <div class="stat"><span>Waiting for authentication</span><strong>{{ queue | length }}</strong></div>
-</div>
-<div class="columns">
-  <section>
-    <h2>Latest orders</h2>
-    <table class="table">
-      <tr><th>Order</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th></tr>
-      {% for o in orders %}
-      <tr><td>#{{ o.id }}</td><td>{{ o.created_at[:16] }}</td><td>{{ o.name }}</td><td>{{ o.total_pence | money }}</td><td>{{ o.status }}</td></tr>
-      {% endfor %}
-    </table>
-    <h2>Authentication queue</h2>
-    <table class="table">
-      <tr><th>Pair</th><th>UK size</th><th>Condition</th></tr>
-      {% for p in queue %}
-      <tr><td>{{ p.brand }} {{ p.model }} – {{ p.colourway }}</td><td>{{ p.uk_size | size }}</td><td>{{ p.condition }}</td></tr>
-      {% endfor %}
-    </table>
-  </section>
-  <section>
-    <h2>Stock</h2>
-    <table class="table compact">
-      <tr><th>Trainer</th><th>UK</th><th>Stock</th></tr>
-      {% for p in stock %}
-      <tr><td>{{ p.brand }} {{ p.model }}</td><td>{{ p.uk_size | size }}</td><td>{{ p.stock }}</td></tr>
-      {% endfor %}
-    </table>
-  </section>
+<div class="wrap">
+  <div class="dash-head">
+    <p class="eyebrow">Last 30 days</p>
+    <h1>Dashboard</h1>
+  </div>
+
+  <div class="tiles">
+    <div class="tile dark"><span>Revenue</span><strong>{{ stats.revenue | money }}</strong></div>
+    <div class="tile"><span>Orders</span><strong>{{ stats.orders }}</strong></div>
+    <div class="tile"><span>Average order</span><strong>{{ (stats.revenue // stats.orders if stats.orders else 0) | money }}</strong></div>
+    <div class="tile{% if queue %} flag{% endif %}"><span>Awaiting authentication</span><strong>{{ queue | length }}</strong></div>
+  </div>
+
+  <div class="dash">
+    <div class="dash-col">
+      <section class="box" aria-labelledby="orders-title">
+        <div class="box-head"><h2 id="orders-title">Latest orders</h2><span>{{ orders | length }} most recent</span></div>
+        <table class="table">
+          <thead><tr><th>Order</th><th>Placed</th><th>Customer</th><th class="num">Total</th><th>Status</th></tr></thead>
+          <tbody>
+          {% for o in orders %}
+          <tr>
+            <td class="mono">#{{ o.id }}</td>
+            <td class="sub">{{ o.created_at[:16] }}</td>
+            <td>{{ o.name }}</td>
+            <td class="num">{{ o.total_pence | money }}</td>
+            <td>{% if o.status == "Dispatched" %}<span class="badge ok">Dispatched</span>{% else %}<span class="badge wait">{{ o.status }}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="box" aria-labelledby="queue-title">
+        <div class="box-head"><h2 id="queue-title">Authentication queue</h2><span>{{ queue | length }} {{ "pair" if queue | length == 1 else "pairs" }} to check</span></div>
+        <table class="table">
+          <thead><tr><th>Listing</th><th>Pair</th><th>UK</th><th>Condition</th></tr></thead>
+          <tbody>
+          {% for p in queue %}
+          <tr>
+            <td class="mono">#{{ p.id }}</td>
+            <td>{{ p.brand }} {{ p.model }} <span class="sub">{{ p.colourway }}</span></td>
+            <td>{{ p.uk_size | size }}</td>
+            <td>{{ p.condition }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="sub">Every pair has been checked.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="box" aria-labelledby="stock-title">
+      <div class="box-head"><h2 id="stock-title">Stock</h2><span>{{ stock | sum(attribute="stock") }} pairs across {{ stock | length }} listings</span></div>
+      <div class="scroll">
+        <table class="table">
+          <thead><tr><th>Pair</th><th>UK</th><th class="num">Stock</th></tr></thead>
+          <tbody>
+          {% for p in stock %}
+          <tr><td>{{ p.brand }} {{ p.model }}</td><td>{{ p.uk_size | size }}</td><td class="num">{{ p.stock }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </div>
 {% endblock %}

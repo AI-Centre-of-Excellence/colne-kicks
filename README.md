@@ -8,11 +8,14 @@ A small online shop for trainers and streetwear, used in the AI Centre of Excell
 
 ## What the shop does
 
-- **Shop** (`/`): trainers from Nike, Adidas, New Balance and Asics. Each listing shows the brand, model, colourway, UK size, condition, price (including VAT) and an "Authenticated" badge when staff have checked the pair is genuine.
-- **Product page** (`/product/<id>`): one pair, with an "Add to basket" button.
-- **Basket and checkout** (`/basket`): prices include 20% VAT. The order page shows how much of the total is VAT.
+- **Home** (`/`): the current limited drop, with how many pairs are left, plus "New in" and "Trending" rows.
+- **Shop** (`/shop`): every trainer from Nike, Adidas, New Balance and Asics. Each listing shows the brand, model, colourway, UK size, condition, price (including VAT) and an "Authenticated" badge when staff have checked the pair is genuine.
+- **Product page** (`/product/<id>`): one pair, with its authentication checks and an "Add to bag" button.
+- **Bag and checkout** (`/basket`): prices include 20% VAT. The bag and the order page show how much of the total is VAT.
 - **Drops** (`/drops`): limited releases. One pair per customer.
 - **Staff** (`/staff`): log in to see orders, stock and the authentication queue.
+
+Colne Kicks has its own made-up brand look. Brand names appear as text only, and the trainer pictures are drawings made in code, so the site works with no internet connection.
 
 ## Run it
 
@@ -51,8 +54,9 @@ On `main`, every test passes. On the `planted-bugs` branch, three tests fail. Ea
 | `app.py` | The web pages and the shop rules: prices, VAT, stock, drops, staff login |
 | `db.py` | The database tables and how to connect to them |
 | `seed.py` | The fake trainers, customers and orders |
-| `templates/` | The HTML for each page |
-| `static/style.css` | How the pages look |
+| `templates/` | The HTML for each page. `_shoe.html` draws the trainer pictures |
+| `shoes.py` | Which picture and colours each listing gets, and the condition names shown in the shop |
+| `static/style.css` | How the pages look. The colours and fonts are set at the top |
 | `tests/` | Automatic checks, run with `pytest` |
 | `logs/server.log` | The website log from the Saturday drop on 28 November 2026 |
 | `support/ticket-1042.md` | A customer complaint about that drop |

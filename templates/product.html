@@ -1,29 +1,70 @@
 {% extends "base.html" %}
-{% block title %}{{ product.brand }} {{ product.model }}{% endblock %}
+{% from "_parts.html" import tick, auth_badge %}
+{% from "_shoe.html" import shoe %}
+{% block title %}{{ product.brand }} {{ product.model }} {{ product.colourway }}{% endblock %}
 {% block content %}
-<p><a href="{{ url_for('catalogue') }}">&larr; All trainers</a></p>
-<div class="product">
-  <div class="product-image">{{ product.brand }}<br>{{ product.model }}</div>
-  <div>
-    <div class="brand">{{ product.brand }}</div>
-    <h1>{{ product.model }}</h1>
-    <p class="muted">{{ product.colourway }}</p>
-    <table class="facts">
-      <tr><th>UK size</th><td>{{ product.uk_size | size }}</td></tr>
-      <tr><th>Condition</th><td>{{ product.condition }}</td></tr>
-      <tr><th>In stock</th><td>{{ product.stock }}</td></tr>
-      <tr><th>Checked as genuine</th><td>{% if product.authenticated %}<span class="badge ok">Authenticated</span>{% else %}<span class="badge wait">Awaiting check</span>{% endif %}</td></tr>
-    </table>
-    <p class="price">{{ product.price_pence | money }} <span class="muted">including VAT</span></p>
-    {% if product.is_drop %}
-      <p><a class="button" href="{{ url_for('drops') }}">Go to the drop</a></p>
-    {% elif product.stock > 0 %}
-      <form method="post" action="{{ url_for('add_to_basket', product_id=product.id) }}">
-        <button class="button" type="submit">Add to basket</button>
-      </form>
-    {% else %}
-      <p class="badge out">Sold out</p>
-    {% endif %}
+<div class="wrap">
+  <a class="back" href="{{ url_for('catalogue') }}">&larr; All trainers</a>
+  <div class="product">
+    <div class="product-image">
+      {{ shoe(product) }}
+      <span class="badge line">{{ product.condition | condition }}</span>
+    </div>
+
+    <div class="product-info">
+      <div class="product-title">
+        <p class="eyebrow">{{ product.brand }}{% if product.is_drop %} · Limited release{% endif %}</p>
+        <h1 class="display">{{ product.model }}</h1>
+        <p>{{ product.colourway }}</p>
+      </div>
+
+      <div class="price">
+        <strong class="money">{{ product.price_pence | money }}</strong>
+        <span class="muted">including VAT</span>
+      </div>
+
+      <dl class="specs">
+        <div><dt>UK size</dt><dd>{{ product.uk_size | size }}</dd></div>
+        <div><dt>Condition</dt><dd>{{ product.condition | condition }}</dd></div>
+        <div><dt>Stock</dt><dd>{% if product.stock == 0 %}Sold out{% elif product.stock == 1 %}Last pair{% else %}{{ product.stock }} pairs{% endif %}</dd></div>
+      </dl>
+      <p class="condition-note"><strong>{{ product.condition | condition }}.</strong> {{ product.condition | condition_note }}</p>
+
+      {% if product.is_drop %}
+        <a class="button accent block" href="{{ url_for('drops') }}">Go to the drop</a>
+      {% elif product.stock > 0 %}
+        <form method="post" action="{{ url_for('add_to_basket', product_id=product.id) }}">
+          <button class="button accent block" type="submit">Add to bag</button>
+        </form>
+      {% else %}
+        <button class="button block" type="button" disabled>Sold out</button>
+      {% endif %}
+
+      <section class="panel" aria-labelledby="auth-title">
+        <h2 id="auth-title">Authentication {{ auth_badge(product) }}</h2>
+        {% if product.authenticated %}
+        <p class="muted">Checked by hand in Colchester before listing.</p>
+        {% else %}
+        <p class="muted">This pair is in our checking queue. We only send it once it passes every check.</p>
+        {% endif %}
+        <ul class="checklist">
+          {% for step in ["Shape, stitching and materials match a retail pair",
+                          "Size label and style code match the box",
+                          "Box, laces and inserts are the right ones",
+                          "UV light and glue checks passed"] %}
+          <li>{% if product.authenticated %}{{ tick() }}{% else %}<span class="pending-dot" aria-hidden="true"></span>{% endif %}<span>{{ step }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="delivery-title">
+        <h2 id="delivery-title">Delivery and returns</h2>
+        <ul class="info-list">
+          <li><strong>Free UK delivery over {{ free_delivery_pence | money | replace(".00", "") }}</strong>Tracked, sent from Colchester within 1 working day.</li>
+          <li><strong>14-day returns</strong>Send it back unworn, with the Colne Kicks tag still on, for a full refund.</li>
+        </ul>
+      </section>
+    </div>
   </div>
 </div>
 {% endblock %}

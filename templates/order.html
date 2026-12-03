@@ -1,14 +1,48 @@
 {% extends "base.html" %}
-{% block title %}Order {{ order.id }}{% endblock %}
+{% from "_shoe.html" import shoe %}
+{% block title %}Order {{ order.id }} confirmed{% endblock %}
 {% block content %}
-<h1>Thank you! Order #{{ order.id }}</h1>
-<p class="muted">Placed {{ order.created_at }} · Status: {{ order.status }}</p>
-<table class="table">
-  <tr><th>Trainer</th><th>UK size</th><th>Quantity</th><th>Price</th></tr>
-  {% for i in items %}
-  <tr><td>{{ i.brand }} {{ i.model }} – {{ i.colourway }}</td><td>{{ i.uk_size | size }}</td><td>{{ i.quantity }}</td><td>{{ (i.price_pence * i.quantity) | money }}</td></tr>
-  {% endfor %}
-  <tr><td colspan="3">Of which VAT (20%)</td><td>{{ order.vat_pence | money }}</td></tr>
-  <tr class="total"><td colspan="3">Total paid</td><td>{{ order.total_pence | money }}</td></tr>
-</table>
+<div class="wrap">
+  <div class="page-head">
+    <div class="confirm-head">
+      <span class="confirm-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div>
+        <p class="eyebrow">Order #{{ order.id }} · {{ order.status }}</p>
+        <h1 class="display">Order confirmed</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="bag-layout">
+    <ul class="lines">
+      {% for i in items %}
+      <li class="line-item">
+        <div class="thumb">{{ shoe(i, decorative=True) }}</div>
+        <div>
+          <p class="eyebrow">{{ i.brand }}</p>
+          <h3>{{ i.model }}</h3>
+          <p class="details">{{ i.colourway }} · UK {{ i.uk_size | size }} · Quantity {{ i.quantity }}</p>
+        </div>
+        <p class="line-price money">{{ (i.price_pence * i.quantity) | money }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <aside class="summary" aria-labelledby="paid-title">
+      <h2 id="paid-title">Payment</h2>
+      <dl class="sums">
+        <div><dt>Placed</dt><dd>{{ order.created_at[:16] }}</dd></div>
+        <div><dt>Includes VAT at 20%</dt><dd>{{ order.vat_pence | money }}</dd></div>
+        <div class="total"><dt>Total paid</dt><dd>{{ order.total_pence | money }}</dd></div>
+      </dl>
+      <h2>What happens next</h2>
+      <ol class="steps">
+        <li>We give your pair a final check in Colchester.</li>
+        <li>We send it within 1 working day, tracked.</li>
+        <li>You have 14 days to return it, unworn with the tag on.</li>
+      </ol>
+      <a class="button block" href="{{ url_for('catalogue') }}">Keep shopping</a>
+    </aside>
+  </div>
+</div>
 {% endblock %}

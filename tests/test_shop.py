@@ -25,7 +25,7 @@ def test_customer_pages_load(client, path):
 
 
 def test_catalogue_shows_trainers(client):
-    page = client.get("/").get_data(as_text=True)
+    page = client.get("/shop").get_data(as_text=True)
     assert "Air Max 90" in page
     assert "UK " in page
 

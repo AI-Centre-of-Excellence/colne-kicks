@@ -12,6 +12,7 @@ from flask import Flask, g, redirect, render_template, request, session, url_for
 
 from db import DB_PATH, connect, init_db, is_empty
 from seed import seed
+from shoes import condition_label, condition_note, shoe_look
 
 app = Flask(__name__)
 app.config["DATABASE"] = DB_PATH
@@ -19,6 +20,7 @@ app.secret_key = "colne-kicks-dev-key"
 
 VAT_RATE = 0.20   # UK VAT is 20%. Our prices already include it.
 DROP_LIMIT = 1    # limited releases: one pair per customer
+FREE_DELIVERY_PENCE = 15000  # free UK delivery on orders of £150 or more
 
 
 class CheckoutError(Exception):
@@ -59,6 +61,18 @@ def money(pence):
 @app.template_filter("size")
 def size(value):
     return f"{value:g}"
+
+
+# --- how each pair looks (see shoes.py) -----------------------------------
+
+app.jinja_env.globals["shoe_look"] = shoe_look
+app.jinja_env.filters["condition"] = condition_label
+app.jinja_env.filters["condition_note"] = condition_note
+
+
+@app.context_processor
+def shop_details():
+    return {"free_delivery_pence": FREE_DELIVERY_PENCE, "drop_limit": DROP_LIMIT}
 
 
 # --- shop rules -----------------------------------------------------------
@@ -149,6 +163,26 @@ def place_drop_order(conn, name, email, product_id):
 # --- customer pages -------------------------------------------------------
 
 @app.route("/")
+def home():
+    db = get_db()
+    new_in = db.execute(
+        "SELECT * FROM products WHERE is_drop = 0 AND stock > 0 ORDER BY id DESC LIMIT 4"
+    ).fetchall()
+    trending = db.execute(
+        """SELECT p.*, SUM(oi.quantity) AS sold
+           FROM order_items oi
+           JOIN orders o   ON o.id = oi.order_id
+           JOIN products p ON p.id = oi.product_id
+           WHERE p.is_drop = 0 AND p.stock > 0
+             AND o.created_at >= datetime('now', 'localtime', '-7 days')
+           GROUP BY p.id
+           ORDER BY sold DESC, p.id
+           LIMIT 4"""
+    ).fetchall()
+    return render_template("home.html", drop=drop_summary(db), new_in=new_in, trending=trending)
+
+
+@app.route("/shop")
 def catalogue():
     products = get_db().execute(
         "SELECT * FROM products WHERE is_drop = 0 ORDER BY brand, model, uk_size"
@@ -211,10 +245,23 @@ def order_page(order_id):
     return render_template("order.html", order=order, items=items)
 
 
+def drop_summary(conn):
+    """The current limited release: its sizes, and how many pairs are left and sold."""
+    pairs = conn.execute("SELECT * FROM products WHERE is_drop = 1 ORDER BY uk_size").fetchall()
+    if not pairs:
+        return None
+    sold = conn.execute(
+        """SELECT COALESCE(SUM(oi.quantity), 0)
+           FROM order_items oi JOIN products p ON p.id = oi.product_id
+           WHERE p.is_drop = 1"""
+    ).fetchone()[0]
+    left = sum(p["stock"] for p in pairs)
+    return {"pair": pairs[0], "pairs": pairs, "left": left, "sold": sold, "total": left + sold}
+
+
 @app.route("/drops")
 def drops():
-    pairs = get_db().execute("SELECT * FROM products WHERE is_drop = 1 ORDER BY uk_size").fetchall()
-    return render_template("drops.html", pairs=pairs, limit=DROP_LIMIT)
+    return render_template("drops.html", drop=drop_summary(get_db()))
 
 
 @app.route("/drops/checkout", methods=["POST"])

@@ -1,7 +1,11 @@
 {% extends "base.html" %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
-<h1>{{ title }}</h1>
-<p>{{ message }}</p>
-<p><a href="{{ url_for('catalogue') }}">Back to the shop</a></p>
+<div class="wrap">
+  <div class="message">
+    <h1 class="display">{{ title }}</h1>
+    <p>{{ message }}</p>
+    <a class="button" href="{{ url_for('catalogue') }}">Back to the shop</a>
+  </div>
+</div>
 {% endblock %}
