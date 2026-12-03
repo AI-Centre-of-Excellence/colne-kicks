@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_parts.html" import restock_status, restock_line %}
 {% from "_shoe.html" import shoe %}
 {% block title %}Drops{% endblock %}
 {% block content %}
@@ -7,7 +8,6 @@
     <div>
       <p class="eyebrow">Drops</p>
       <h1 class="display">Limited releases</h1>
-      <p>Small runs, sold at retail price. {{ drop_limit }} pair per customer, so more real fans get a pair.</p>
     </div>
   </div>
 
@@ -17,16 +17,16 @@
     <div class="hero-art release-art" data-word="{{ p.colourway | replace(' (Limited)', '') }}">{{ shoe(p) }}</div>
 
     <div class="release-info">
-      {% if drop.left > 0 %}<span class="status live">Live now</span>
-      {% else %}<span class="status over">Sold out</span>{% endif %}
+      {{ restock_status(drop) }}
       <div>
-        <p class="eyebrow">{{ p.brand }} · Limited release</p>
+        <p class="eyebrow">{{ p.brand }} · Restock</p>
         <h2 id="release-title" class="release-title display">{{ p.model }} <em>{{ p.colourway | replace(" (Limited)", "") }}</em></h2>
       </div>
       <div class="price">
         <strong class="money">{{ p.price_pence | money }}</strong>
         <span class="muted">including VAT</span>
       </div>
+      <p class="release-lead">{{ restock_line(drop, drop_limit) }}</p>
       <div class="rules">
         <span class="badge ink">{{ drop_limit }} pair per customer</span>
         <span class="badge ok">Every pair authenticated</span>

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_parts.html" import product_card %}
+{% from "_parts.html" import product_card, restock_status, restock_line %}
 {% from "_shoe.html" import shoe %}
 {% block title %}Authenticated trainers, Colchester{% endblock %}
 {% block content %}
@@ -9,10 +9,9 @@
 <section class="hero" aria-labelledby="drop-title">
   <div class="wrap">
     <div class="hero-copy">
-      {% if drop.left > 0 %}<span class="status live">Drop live now</span>
-      {% else %}<span class="status over">Drop sold out</span>{% endif %}
+      {{ restock_status(drop) }}
       <h1 id="drop-title" class="hero-title display">{{ p.model }} <em>{{ p.colourway | replace(" (Limited)", "") }}</em></h1>
-      <p class="hero-lead">A limited {{ p.brand }} release in UK sizes {{ drop.pairs[0].uk_size | size }} to {{ drop.pairs[-1].uk_size | size }}. {{ drop_limit }} pair per customer, so more real fans get a pair.</p>
+      <p class="hero-lead">{{ restock_line(drop, drop_limit) }}</p>
       <div class="hero-facts">
         <span><strong class="money">{{ p.price_pence | money }}</strong></span>
         <span class="badge ink">{{ drop_limit }} pair per customer</span>

@@ -30,3 +30,13 @@
   </div>
 </a>
 {% endmacro %}
+
+{# The current drop is a restock of the Colne Blue drop that sold out on Saturday 28 November. #}
+{% macro restock_status(drop) %}
+{% if drop.left > 0 %}<span class="status live">Restock live now</span>
+{% else %}<span class="status over">Restock sold out</span>{% endif %}
+{% endmacro %}
+
+{% macro restock_line(drop, limit) %}
+Sold out in 40 seconds on Saturday. {{ drop.total }} more pairs in UK {{ drop.pairs[0].uk_size | size }} to {{ drop.pairs[-1].uk_size | size }}, {{ limit }} per customer.
+{% endmacro %}

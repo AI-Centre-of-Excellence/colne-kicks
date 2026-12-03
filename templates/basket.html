@@ -31,13 +31,11 @@
       <h2 id="summary-title">Order summary</h2>
       <dl class="sums">
         <div><dt>{{ pairs }} {{ "pair" if pairs == 1 else "pairs" }}</dt><dd>{{ total | money }}</dd></div>
-        {% if total >= free_delivery_pence %}<div><dt>UK delivery</dt><dd>Free</dd></div>{% endif %}
+        <div><dt>UK delivery</dt><dd>Free</dd></div>
         <div><dt>Includes VAT at 20%</dt><dd>{{ vat | money }}</dd></div>
         <div class="total"><dt>Total</dt><dd>{{ total | money }}</dd></div>
       </dl>
-      {% if total < free_delivery_pence %}
-      <p class="hint">Spend {{ (free_delivery_pence - total) | money }} more for free UK delivery.</p>
-      {% endif %}
+      <p class="hint">Free tracked UK delivery on every order.</p>
       <form class="form" method="post" action="{{ url_for('checkout') }}">
         <label>Full name <input name="name" autocomplete="name" required></label>
         <label>Email <input name="email" type="email" autocomplete="email" required></label>

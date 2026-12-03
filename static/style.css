@@ -346,6 +346,7 @@ main { min-height: 60vh; }
 .release-info { display: grid; gap: var(--s5); }
 .release-info .status { justify-self: start; }
 .release-title { font-size: clamp(2.8rem, 5vw, 4.4rem); line-height: 0.95; }
+.release-lead { font-size: 1.15rem; font-weight: 600; max-width: 40ch; }
 .release-title em { display: block; color: var(--accent); }
 .rules { display: flex; flex-wrap: wrap; gap: var(--s2); }
 

@@ -20,7 +20,6 @@ app.secret_key = "colne-kicks-dev-key"
 
 VAT_RATE = 0.20   # UK VAT is 20%. Our prices already include it.
 DROP_LIMIT = 1    # limited releases: one pair per customer
-FREE_DELIVERY_PENCE = 15000  # free UK delivery on orders of £150 or more
 
 
 class CheckoutError(Exception):
@@ -72,7 +71,7 @@ app.jinja_env.filters["condition_note"] = condition_note
 
 @app.context_processor
 def shop_details():
-    return {"free_delivery_pence": FREE_DELIVERY_PENCE, "drop_limit": DROP_LIMIT}
+    return {"drop_limit": DROP_LIMIT}
 
 
 # --- shop rules -----------------------------------------------------------
