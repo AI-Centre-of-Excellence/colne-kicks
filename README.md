@@ -1,6 +1,6 @@
 # Colne Kicks
 
-A small online shop for trainers and streetwear, used in the AI Centre of Excellence (AICOE) workshop at Colchester Institute on Friday 4 December 2026.
+A small online shop for trainers, used in the AI Centre of Excellence (AICOE) workshop at Colchester Institute on Friday 4 December 2026.
 
 > **For training only.** Colne Kicks is a made-up business. Every product, customer, order and log line is fake. Do not use any of this code for a real shop.
 
