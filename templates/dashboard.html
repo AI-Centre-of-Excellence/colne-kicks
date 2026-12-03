@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Staff dashboard{% endblock %}
+{% block content %}
+<h1>Staff dashboard</h1>
+<p class="muted">Logged in as {{ session.staff }} · <a href="{{ url_for('staff_logout') }}">Log out</a></p>
+<div class="stats">
+  <div class="stat"><span>Orders, last 30 days</span><strong>{{ stats.orders }}</strong></div>
+  <div class="stat"><span>Revenue, last 30 days</span><strong>{{ stats.revenue | money }}</strong></div>
+  <div class="stat"><span>Waiting for authentication</span><strong>{{ queue | length }}</strong></div>
+</div>
+<div class="columns">
+  <section>
+    <h2>Latest orders</h2>
+    <table class="table">
+      <tr><th>Order</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+      {% for o in orders %}
+      <tr><td>#{{ o.id }}</td><td>{{ o.created_at[:16] }}</td><td>{{ o.name }}</td><td>{{ o.total_pence | money }}</td><td>{{ o.status }}</td></tr>
+      {% endfor %}
+    </table>
+    <h2>Authentication queue</h2>
+    <table class="table">
+      <tr><th>Pair</th><th>UK size</th><th>Condition</th></tr>
+      {% for p in queue %}
+      <tr><td>{{ p.brand }} {{ p.model }} – {{ p.colourway }}</td><td>{{ p.uk_size | size }}</td><td>{{ p.condition }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+  <section>
+    <h2>Stock</h2>
+    <table class="table compact">
+      <tr><th>Trainer</th><th>UK</th><th>Stock</th></tr>
+      {% for p in stock %}
+      <tr><td>{{ p.brand }} {{ p.model }}</td><td>{{ p.uk_size | size }}</td><td>{{ p.stock }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}

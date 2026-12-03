@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ product.brand }} {{ product.model }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('catalogue') }}">&larr; All trainers</a></p>
+<div class="product">
+  <div class="product-image">{{ product.brand }}<br>{{ product.model }}</div>
+  <div>
+    <div class="brand">{{ product.brand }}</div>
+    <h1>{{ product.model }}</h1>
+    <p class="muted">{{ product.colourway }}</p>
+    <table class="facts">
+      <tr><th>UK size</th><td>{{ product.uk_size | size }}</td></tr>
+      <tr><th>Condition</th><td>{{ product.condition }}</td></tr>
+      <tr><th>In stock</th><td>{{ product.stock }}</td></tr>
+      <tr><th>Checked as genuine</th><td>{% if product.authenticated %}<span class="badge ok">Authenticated</span>{% else %}<span class="badge wait">Awaiting check</span>{% endif %}</td></tr>
+    </table>
+    <p class="price">{{ product.price_pence | money }} <span class="muted">including VAT</span></p>
+    {% if product.is_drop %}
+      <p><a class="button" href="{{ url_for('drops') }}">Go to the drop</a></p>
+    {% elif product.stock > 0 %}
+      <form method="post" action="{{ url_for('add_to_basket', product_id=product.id) }}">
+        <button class="button" type="submit">Add to basket</button>
+      </form>
+    {% else %}
+      <p class="badge out">Sold out</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.id }}{% endblock %}
+{% block content %}
+<h1>Thank you! Order #{{ order.id }}</h1>
+<p class="muted">Placed {{ order.created_at }} · Status: {{ order.status }}</p>
+<table class="table">
+  <tr><th>Trainer</th><th>UK size</th><th>Quantity</th><th>Price</th></tr>
+  {% for i in items %}
+  <tr><td>{{ i.brand }} {{ i.model }} – {{ i.colourway }}</td><td>{{ i.uk_size | size }}</td><td>{{ i.quantity }}</td><td>{{ (i.price_pence * i.quantity) | money }}</td></tr>
+  {% endfor %}
+  <tr><td colspan="3">Of which VAT (20%)</td><td>{{ order.vat_pence | money }}</td></tr>
+  <tr class="total"><td colspan="3">Total paid</td><td>{{ order.total_pence | money }}</td></tr>
+</table>
+{% endblock %}

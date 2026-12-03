@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Drops{% endblock %}
+{% block content %}
+<h1>Next drop: Nike Dunk Low "Colne Blue"</h1>
+<p class="lead">Limited release. Saturday 10:00. Only {{ limit }} pair per customer.</p>
+<div class="grid">
+  {% for p in pairs %}
+  <div class="card">
+    <div class="brand">{{ p.brand }}</div>
+    <div class="model">{{ p.model }}</div>
+    <div class="row"><span>UK {{ p.uk_size | size }}</span><strong>{{ p.price_pence | money }}</strong></div>
+    {% if p.stock > 0 %}
+    <form class="form" method="post" action="{{ url_for('drop_checkout') }}">
+      <input type="hidden" name="product_id" value="{{ p.id }}">
+      <label>Name <input name="name" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <button class="button" type="submit">Buy now</button>
+    </form>
+    <div class="muted">{{ p.stock }} left</div>
+    {% else %}
+    <div class="badge out">Sold out</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

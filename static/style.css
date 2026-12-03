@@ -1,0 +1,47 @@
+/* Colne Kicks: a deliberately small stylesheet. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #f6f6f4; }
+a { color: inherit; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+footer { text-align: center; color: #777; font-size: 14px; padding: 32px; }
+
+.site-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: #111; color: #fff; }
+.site-header nav a { margin-left: 24px; text-decoration: none; }
+.logo { font-weight: 800; letter-spacing: 2px; text-decoration: none; font-size: 22px; }
+
+h1 { margin: 8px 0; }
+.lead { font-size: 18px; color: #555; }
+.muted { color: #777; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { display: block; background: #fff; border: 1px solid #e3e3e0; border-radius: 10px; padding: 16px; text-decoration: none; }
+.card:hover { border-color: #111; }
+.brand { text-transform: uppercase; font-size: 12px; letter-spacing: 1px; color: #777; }
+.model { font-size: 18px; font-weight: 700; margin: 4px 0; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+
+.badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.badge.ok { background: #e0f4e8; color: #17663a; }
+.badge.wait { background: #fff3d6; color: #8a5a00; }
+.badge.out { background: #fde4e4; color: #a11; margin-top: 8px; }
+
+.product { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.product-image { background: #fff; border: 1px solid #e3e3e0; border-radius: 10px; min-height: 320px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 28px; font-weight: 800; color: #bbb; }
+.price { font-size: 28px; font-weight: 700; }
+.facts th { text-align: left; padding-right: 24px; color: #777; font-weight: normal; }
+
+.button { display: inline-block; background: #111; color: #fff; border: 0; border-radius: 8px; padding: 12px 20px; font-size: 16px; cursor: pointer; text-decoration: none; }
+.form { display: grid; gap: 10px; margin-top: 16px; max-width: 420px; }
+.form label { display: grid; gap: 4px; font-size: 14px; }
+.form input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+.narrow { max-width: 320px; }
+
+.table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 24px; }
+.table th, .table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; }
+.table .total td { font-weight: 700; }
+.table.compact td, .table.compact th { padding: 4px 8px; font-size: 14px; }
+
+.stats { display: flex; gap: 16px; margin: 16px 0; }
+.stat { background: #fff; border: 1px solid #e3e3e0; border-radius: 10px; padding: 16px; flex: 1; display: grid; }
+.stat strong { font-size: 28px; }
+.columns { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }

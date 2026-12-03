@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Basket{% endblock %}
+{% block content %}
+<h1>Your basket</h1>
+{% if items %}
+<table class="table">
+  <tr><th>Trainer</th><th>UK size</th><th>Quantity</th><th>Price</th></tr>
+  {% for p, q in items %}
+  <tr><td>{{ p.brand }} {{ p.model }} – {{ p.colourway }}</td><td>{{ p.uk_size | size }}</td><td>{{ q }}</td><td>{{ (p.price_pence * q) | money }}</td></tr>
+  {% endfor %}
+  <tr class="total"><td colspan="3">Total (including VAT of {{ vat | money }})</td><td>{{ total | money }}</td></tr>
+</table>
+<form class="form" method="post" action="{{ url_for('checkout') }}">
+  <label>Name <input name="name" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <button class="button" type="submit">Pay {{ total | money }}</button>
+</form>
+{% else %}
+<p>Your basket is empty. <a href="{{ url_for('catalogue') }}">Find some trainers.</a></p>
+{% endif %}
+{% endblock %}

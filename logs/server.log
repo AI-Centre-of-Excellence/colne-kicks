@@ -1,0 +1,296 @@
+2026-11-28 09:47:02,114 INFO  [web] Colne Kicks starting: 1 worker, database=colne_kicks.db (SQLite)
+2026-11-28 09:47:37,346 INFO  [web] 192.0.2.140 "GET / HTTP/1.1" 200 44ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 09:47:52,691 INFO  [web] 192.0.2.104 "GET /product/8 HTTP/1.1" 200 33ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:48:12,523 INFO  [web] 192.0.2.121 "GET / HTTP/1.1" 200 59ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:48:25,965 INFO  [web] 192.0.2.37 "GET /product/9 HTTP/1.1" 200 30ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:48:45,590 INFO  [web] 192.0.2.18 "GET /product/7 HTTP/1.1" 200 26ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:48:54,703 INFO  [web] 192.0.2.31 "POST /basket/add/26 HTTP/1.1" 302 16ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:49:08,976 INFO  [web] 192.0.2.140 "GET / HTTP/1.1" 200 55ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 09:49:30,053 INFO  [web] 192.0.2.61 "GET / HTTP/1.1" 200 53ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:49:45,183 INFO  [web] 192.0.2.140 "GET / HTTP/1.1" 200 47ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 09:50:01,929 INFO  [web] 192.0.2.117 "GET / HTTP/1.1" 200 51ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:50:14,267 INFO  [web] 192.0.2.178 "GET / HTTP/1.1" 200 30ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 09:50:31,335 INFO  [web] 192.0.2.166 "GET /product/5 HTTP/1.1" 200 20ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:50:40,679 INFO  [web] 192.0.2.37 "GET /product/22 HTTP/1.1" 200 33ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:51:09,019 INFO  [web] 192.0.2.37 "GET / HTTP/1.1" 200 35ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:51:32,567 INFO  [web] 192.0.2.90 "GET /product/15 HTTP/1.1" 200 34ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:51:55,891 INFO  [web] 192.0.2.61 "POST /basket/add/36 HTTP/1.1" 302 15ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:52:21,882 INFO  [web] 192.0.2.12 "GET / HTTP/1.1" 200 43ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:52:57,819 INFO  [web] 192.0.2.23 "GET / HTTP/1.1" 200 33ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 09:53:26,838 INFO  [web] 192.0.2.166 "GET /product/17 HTTP/1.1" 200 15ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:53:47,337 INFO  [web] 192.0.2.166 "GET / HTTP/1.1" 200 53ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:54:27,027 INFO  [web] 192.0.2.61 "GET / HTTP/1.1" 200 32ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:54:54,717 INFO  [web] 192.0.2.44 "GET /product/20 HTTP/1.1" 200 16ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 09:55:24,152 INFO  [web] 192.0.2.152 "GET / HTTP/1.1" 200 27ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:55:44,404 INFO  [web] 192.0.2.152 "GET / HTTP/1.1" 200 42ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:56:02,474 INFO  [web] 192.0.2.85 "GET /product/4 HTTP/1.1" 200 23ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:56:17,540 INFO  [web] 192.0.2.166 "POST /checkout HTTP/1.1" 302 90ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:56:17,545 INFO  [web] order 4791 created: 1 item, total £145.00
+2026-11-28 09:56:56,205 INFO  [web] 192.0.2.37 "GET / HTTP/1.1" 200 60ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:57:08,485 INFO  [web] 192.0.2.178 "GET / HTTP/1.1" 200 56ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 09:57:39,412 INFO  [web] 192.0.2.117 "POST /checkout HTTP/1.1" 302 91ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:57:39,417 INFO  [web] order 4792 created: 1 item, total £145.00
+2026-11-28 09:58:19,840 INFO  [web] 192.0.2.37 "GET /drops HTTP/1.1" 200 37ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:58:47,366 INFO  [web] 192.0.2.44 "GET / HTTP/1.1" 200 44ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 09:59:14,824 INFO  [web] 192.0.2.133 "GET /drops HTTP/1.1" 200 32ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:59:49,044 INFO  [web] 192.0.2.85 "GET /drops HTTP/1.1" 200 32ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 09:59:49,857 INFO  [web] 203.0.113.7 "GET /drops HTTP/1.1" 200 30ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 09:59:50,397 INFO  [web] 192.0.2.54 "GET /drops HTTP/1.1" 200 55ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:59:50,936 INFO  [web] 203.0.113.8 "GET /drops HTTP/1.1" 200 25ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 09:59:52,253 INFO  [web] 203.0.113.7 "GET /drops HTTP/1.1" 200 20ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 09:59:53,625 INFO  [web] 203.0.113.8 "GET /drops HTTP/1.1" 200 45ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 09:59:54,026 INFO  [web] 192.0.2.61 "GET /drops HTTP/1.1" 200 31ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:59:54,625 INFO  [web] 203.0.113.8 "GET /drops HTTP/1.1" 200 23ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 09:59:55,017 INFO  [web] 192.0.2.18 "GET /drops HTTP/1.1" 200 20ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 09:59:55,737 INFO  [web] 203.0.113.7 "GET /drops HTTP/1.1" 200 36ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 09:59:56,086 INFO  [web] 192.0.2.61 "GET /drops HTTP/1.1" 200 53ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:59:56,698 INFO  [web] 192.0.2.31 "GET /drops HTTP/1.1" 200 56ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 09:59:57,668 INFO  [web] 203.0.113.7 "GET /drops HTTP/1.1" 200 28ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 09:59:58,047 INFO  [web] 203.0.113.7 "GET /drops HTTP/1.1" 200 50ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 09:59:59,121 INFO  [web] 198.51.100.23 "GET /drops HTTP/1.1" 200 27ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:00,002 INFO  [web] drop "Nike Dunk Low Colne Blue (Limited)" is live: 24 pairs, limit 1 per customer
+2026-11-28 10:00:00,414 INFO  [web] 203.0.113.7 "GET /drops HTTP/1.1" 200 34ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:00,540 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+Traceback (most recent call last):
+  File "/srv/colne-kicks/app.py", line 124, in place_order
+    conn.commit()
+sqlite3.OperationalError: database is locked
+2026-11-28 10:00:01,030 ERROR [web] POST /drops/checkout from 192.0.2.72 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:01,420 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:01,980 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:02,309 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:02,930 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:03,566 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:04,176 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:04,855 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:05,362 ERROR [web] POST /drops/checkout from 192.0.2.54 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:05,626 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5039ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:05,949 INFO  [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 302 858ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:05,952 INFO  [web] order 4793 created: drop pair, email=k1ck958+9@mailbox.example
+2026-11-28 10:00:06,033 ERROR [web] 192.0.2.72 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:06,390 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:06,478 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5079ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:06,869 ERROR [web] POST /drops/checkout from 192.0.2.54 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:06,984 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5100ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:07,399 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5073ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:07,437 ERROR [web] POST /drops/checkout from 192.0.2.61 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:07,972 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5009ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:08,049 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:08,581 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5009ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:08,732 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:09,099 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 81ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:09,102 INFO  [web] order 4794 created: drop pair, email=k1ck627+13@mailbox.example
+2026-11-28 10:00:09,187 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5031ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:09,903 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5019ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:09,955 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:10,365 ERROR [web] 192.0.2.54 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:10,638 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:10,945 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 121ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:10,948 INFO  [web] order 4795 created: drop pair, email=k1ck170+17@mailbox.example
+2026-11-28 10:00:11,236 ERROR [web] POST /drops/checkout from 192.0.2.178 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:11,479 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5100ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:11,548 INFO  [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 302 133ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:11,551 INFO  [web] order 4796 created: drop pair, email=k1ck127+18@mailbox.example
+2026-11-28 10:00:11,872 ERROR [web] 192.0.2.54 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:12,056 ERROR [web] POST /drops/checkout from 192.0.2.54 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:12,341 INFO  [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 302 435ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:12,344 INFO  [web] order 4797 created: drop pair, email=k1ck265+19@mailbox.example
+2026-11-28 10:00:12,440 ERROR [web] 192.0.2.61 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:00:12,891 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 260ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:12,894 INFO  [web] order 4798 created: drop pair, email=k1ck532+20@mailbox.example
+2026-11-28 10:00:13,057 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5091ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:13,338 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:13,794 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:13,830 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5020ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:14,463 ERROR [web] POST /drops/checkout from 192.0.2.90 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:14,765 ERROR [web] POST /drops/checkout from 192.0.2.54 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:14,963 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5024ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:15,163 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:15,721 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5019ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:15,861 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:16,239 ERROR [web] 192.0.2.178 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:16,416 ERROR [web] POST /drops/checkout from 192.0.2.90 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:16,754 ERROR [web] POST /drops/checkout from 192.0.2.117 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:17,059 ERROR [web] 192.0.2.54 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:17,356 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:17,667 ERROR [web] POST /drops/checkout from 192.0.2.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:18,082 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:18,347 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5050ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:18,850 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5025ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:18,980 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:19,466 ERROR [web] 192.0.2.90 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:19,557 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:19,768 ERROR [web] 192.0.2.54 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:20,254 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5055ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:20,255 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:20,706 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:20,949 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5045ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:21,148 INFO  [web] 192.0.2.72 "POST /drops/checkout HTTP/1.1" 302 726ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:21,151 INFO  [web] order 4799 created: drop pair, email=72***@example.com
+2026-11-28 10:00:21,419 ERROR [web] 192.0.2.90 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:21,440 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:21,748 ERROR [web] POST /drops/checkout from 192.0.2.178 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:21,757 ERROR [web] 192.0.2.117 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:22,380 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5085ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:22,632 INFO  [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 302 112ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:22,635 INFO  [web] order 4800 created: drop pair, email=k1ck470+34@mailbox.example
+2026-11-28 10:00:22,670 ERROR [web] 192.0.2.23 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:22,951 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:23,113 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5037ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:23,413 ERROR [web] POST /drops/checkout from 192.0.2.90 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:24,055 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5048ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:24,077 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:24,608 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5021ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:25,072 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:25,309 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5041ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:25,348 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:25,742 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:25,804 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5074ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:26,390 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:26,498 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5090ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:26,671 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:26,751 ERROR [web] 192.0.2.178 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:26,981 ERROR [web] POST /drops/checkout from 192.0.2.18 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:27,481 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:27,971 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5037ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:28,397 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:28,416 ERROR [web] 192.0.2.90 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:29,135 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5050ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:29,388 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:29,737 ERROR [web] POST /drops/checkout from 192.0.2.85 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:30,133 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5035ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:30,320 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:30,360 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5071ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:30,674 ERROR [web] POST /drops/checkout from 192.0.2.166 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:30,831 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5083ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:31,374 ERROR [web] POST /drops/checkout from 192.0.2.178 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:31,465 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5098ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:31,644 ERROR [web] POST /drops/checkout from 192.0.2.37 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:31,758 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5021ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:31,984 ERROR [web] 192.0.2.18 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:32,510 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5009ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:32,582 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:32,881 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:33,284 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:33,439 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5033ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:33,877 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:34,439 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5088ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:34,517 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:34,740 ERROR [web] 192.0.2.85 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:35,387 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5015ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:35,677 ERROR [web] 192.0.2.166 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:00:35,697 INFO  [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 302 433ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:35,700 INFO  [web] order 4801 created: drop pair, email=k1ck537+56@mailbox.example
+2026-11-28 10:00:36,226 ERROR [web] POST /drops/checkout from 192.0.2.66 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:36,377 ERROR [web] 192.0.2.178 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:36,647 ERROR [web] 192.0.2.37 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:36,885 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:37,161 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:37,602 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5035ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:37,765 ERROR [web] POST /drops/checkout from 203.0.113.7 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:37,939 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5019ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,291 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:38,354 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5092ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,371 INFO  [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 302 394ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,374 INFO  [web] order 4802 created: drop pair, email=k1ck100+11@mailbox.example
+2026-11-28 10:00:38,426 INFO  [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 302 386ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,429 INFO  [web] order 4803 created: drop pair, email=k1ck540+12@mailbox.example
+2026-11-28 10:00:38,515 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 111ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,518 INFO  [web] order 4804 created: drop pair, email=k1ck859+13@mailbox.example
+2026-11-28 10:00:38,582 INFO  [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 302 163ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,585 INFO  [web] order 4805 created: drop pair, email=k1ck297+14@mailbox.example
+2026-11-28 10:00:38,602 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:38,631 INFO  [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 302 154ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,634 INFO  [web] order 4806 created: drop pair, email=k1ck273+15@mailbox.example
+2026-11-28 10:00:38,739 INFO  [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 302 378ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,742 INFO  [web] order 4807 created: drop pair, email=k1ck807+16@mailbox.example
+2026-11-28 10:00:38,811 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 363ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,814 INFO  [web] order 4808 created: drop pair, email=k1ck731+17@mailbox.example
+2026-11-28 10:00:38,896 INFO  [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 302 301ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,899 INFO  [web] order 4809 created: drop pair, email=k1ck119+18@mailbox.example
+2026-11-28 10:00:38,910 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5028ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,965 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 382ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:38,968 INFO  [web] order 4810 created: drop pair, email=k1ck677+19@mailbox.example
+2026-11-28 10:00:39,001 ERROR [web] POST /drops/checkout from 198.51.100.23 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:39,030 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 128ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:39,033 INFO  [web] order 4811 created: drop pair, email=k1ck715+20@mailbox.example
+2026-11-28 10:00:39,109 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 270ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:39,112 INFO  [web] order 4812 created: drop pair, email=k1ck768+21@mailbox.example
+2026-11-28 10:00:39,175 INFO  [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 302 245ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:39,178 INFO  [web] order 4813 created: drop pair, email=k1ck822+22@mailbox.example
+2026-11-28 10:00:39,289 INFO  [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 302 198ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:39,292 INFO  [web] order 4814 created: drop pair, email=k1ck614+23@mailbox.example
+2026-11-28 10:00:39,319 ERROR [web] POST /drops/checkout from 203.0.113.8 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:39,395 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 302 328ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:39,398 INFO  [web] order 4815 created: drop pair, email=k1ck993+24@mailbox.example
+2026-11-28 10:00:39,413 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 30016ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:39,413 CRIT  [gunicorn] WORKER TIMEOUT (pid:4112) request from 203.0.113.7 took more than 30s
+2026-11-28 10:00:39,599 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5064ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:39,732 ERROR [web] POST /drops/checkout from 192.0.2.66 failed: sqlite3.OperationalError: database is locked
+2026-11-28 10:00:40,121 INFO  [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 302 362ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:40,124 INFO  [web] order 4816 created: drop pair, email=k1ck264+64@mailbox.example
+2026-11-28 10:00:40,210 INFO  [web] drop "Nike Dunk Low Colne Blue (Limited)" SOLD OUT: 24 of 24 pairs in 40.2s
+2026-11-28 10:00:40,780 INFO  [web] 192.0.2.140 "GET /drops HTTP/1.1" 200 44ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:41,229 ERROR [web] 192.0.2.66 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:41,913 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5095ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:42,237 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5082ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:42,334 INFO  [web] 192.0.2.44 "GET /drops HTTP/1.1" 200 40ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:42,709 INFO  [web] 192.0.2.37 "GET /drops HTTP/1.1" 200 20ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:42,858 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 5008ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:43,386 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5098ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:43,607 INFO  [web] 192.0.2.18 "GET /drops HTTP/1.1" 200 47ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:43,662 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5008ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:44,101 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 5016ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:44,339 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 5023ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:44,390 INFO  [web] 192.0.2.152 "GET /drops HTTP/1.1" 200 45ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:44,735 ERROR [web] 192.0.2.66 "POST /drops/checkout HTTP/1.1" 500 5003ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:45,677 INFO  [web] 192.0.2.85 "GET /drops HTTP/1.1" 200 25ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:46,491 INFO  [web] 192.0.2.178 "GET /drops HTTP/1.1" 200 30ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:47,631 INFO  [web] 192.0.2.72 "GET /drops HTTP/1.1" 200 20ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:48,158 INFO  [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 400 29ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:48,542 INFO  [web] 192.0.2.66 "GET /drops HTTP/1.1" 200 25ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:48,551 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 30021ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:48,551 CRIT  [gunicorn] WORKER TIMEOUT (pid:4133) request from 203.0.113.8 took more than 30s
+2026-11-28 10:00:50,888 INFO  [web] 192.0.2.117 "GET /drops HTTP/1.1" 200 44ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:00:51,574 INFO  [web] 192.0.2.23 "GET /drops HTTP/1.1" 200 48ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:52,060 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 30004ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:52,060 CRIT  [gunicorn] WORKER TIMEOUT (pid:4155) request from 198.51.100.23 took more than 30s
+2026-11-28 10:00:52,908 INFO  [web] 192.0.2.166 "GET /drops HTTP/1.1" 200 29ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:00:54,684 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 30022ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:54,684 CRIT  [gunicorn] WORKER TIMEOUT (pid:4179) request from 203.0.113.8 took more than 30s
+2026-11-28 10:00:55,384 INFO  [web] 192.0.2.23 "GET /drops HTTP/1.1" 200 27ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:00:56,898 INFO  [web] 192.0.2.37 "GET /drops HTTP/1.1" 200 27ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:00:58,129 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 30001ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:58,129 CRIT  [gunicorn] WORKER TIMEOUT (pid:4184) request from 203.0.113.8 took more than 30s
+2026-11-28 10:00:58,989 ERROR [web] 198.51.100.23 "POST /drops/checkout HTTP/1.1" 500 30045ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:00:58,989 CRIT  [gunicorn] WORKER TIMEOUT (pid:4148) request from 198.51.100.23 took more than 30s
+2026-11-28 10:00:59,898 INFO  [web] 192.0.2.54 "GET /drops HTTP/1.1" 200 31ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:01:02,212 ERROR [web] 203.0.113.8 "POST /drops/checkout HTTP/1.1" 500 30011ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:01:02,212 CRIT  [gunicorn] WORKER TIMEOUT (pid:4136) request from 203.0.113.8 took more than 30s
+2026-11-28 10:01:05,136 ERROR [web] 203.0.113.7 "POST /drops/checkout HTTP/1.1" 500 30047ms "KickBot/3.2 (python-requests/2.31.0)"
+2026-11-28 10:01:05,136 CRIT  [gunicorn] WORKER TIMEOUT (pid:4100) request from 203.0.113.7 took more than 30s
+2026-11-28 10:01:34,934 INFO  [web] 192.0.2.104 "GET / HTTP/1.1" 200 29ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:01:47,876 INFO  [web] 192.0.2.104 "GET /product/32 HTTP/1.1" 200 40ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:02:00,539 INFO  [web] 192.0.2.104 "GET /product/30 HTTP/1.1" 200 44ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:02:24,730 INFO  [web] 192.0.2.18 "GET /product/34 HTTP/1.1" 200 55ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:02:36,196 INFO  [web] 192.0.2.178 "GET / HTTP/1.1" 200 36ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:03:07,792 INFO  [web] 192.0.2.72 "GET /product/13 HTTP/1.1" 200 51ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:03:26,483 INFO  [web] 192.0.2.140 "GET / HTTP/1.1" 200 28ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:03:46,019 INFO  [web] 192.0.2.178 "GET / HTTP/1.1" 200 33ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:04:01,442 INFO  [web] 192.0.2.117 "GET / HTTP/1.1" 200 22ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:04:15,729 INFO  [web] 192.0.2.133 "GET / HTTP/1.1" 200 48ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:04:52,663 INFO  [web] 192.0.2.178 "GET / HTTP/1.1" 200 37ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:05:32,120 INFO  [web] 192.0.2.166 "GET / HTTP/1.1" 200 30ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:06:03,001 INFO  [web] 192.0.2.152 "GET / HTTP/1.1" 200 46ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:06:43,852 INFO  [web] 192.0.2.166 "GET /product/17 HTTP/1.1" 200 36ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:07:05,677 INFO  [web] 192.0.2.66 "GET /product/2 HTTP/1.1" 200 42ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:07:25,105 INFO  [web] 192.0.2.121 "GET / HTTP/1.1" 200 22ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+2026-11-28 10:07:59,957 INFO  [web] 192.0.2.61 "GET /product/12 HTTP/1.1" 200 47ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:08:12,307 INFO  [web] 192.0.2.23 "GET / HTTP/1.1" 200 25ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:08:50,679 INFO  [web] 192.0.2.61 "GET / HTTP/1.1" 200 45ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:09:34,254 INFO  [web] 192.0.2.23 "GET /product/20 HTTP/1.1" 200 39ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:10:18,044 INFO  [web] 192.0.2.23 "GET /product/27 HTTP/1.1" 200 25ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+2026-11-28 10:10:51,262 INFO  [web] 192.0.2.37 "GET / HTTP/1.1" 200 32ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+2026-11-28 10:11:16,037 INFO  [web] 192.0.2.31 "GET / HTTP/1.1" 200 24ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:11:57,509 INFO  [web] 192.0.2.61 "GET / HTTP/1.1" 200 43ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+2026-11-28 10:12:31,470 INFO  [web] 192.0.2.140 "GET / HTTP/1.1" 200 39ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
