@@ -116,10 +116,11 @@ def seed(conn, today=None):
     # Some customers shop far more often than others.
     weights = [8 if i < 4 else 3 if i < 10 else 1 for i in range(len(customer_ids))]
 
-    for days_ago in range(ORDER_DAYS, 0, -1):
+    for days_ago in range(ORDER_DAYS - 1, -1, -1):  # the last 30 days, including today
         day = (now - timedelta(days=days_ago)).date()
         for _ in range(ORDERS_PER_DAY):
             when = datetime(day.year, day.month, day.day, rng.randint(9, 19), rng.randint(0, 59), rng.randint(0, 59))
+            when = min(when, now - timedelta(minutes=rng.randint(1, 30)))  # no orders in the future
             customer_id = rng.choices(customer_ids, weights)[0]
             items = rng.sample(product_rows, rng.choice([1, 1, 1, 2]))
             total = sum(price for _, price in items)
