@@ -111,26 +111,39 @@ def seed(conn, today=None):
         )
 
     # --- orders: about 120 over the last 30 days -------------------------
-    product_rows = conn.execute("SELECT id, price_pence FROM products WHERE is_drop = 0").fetchall()
+    product_rows = conn.execute("SELECT id, price_pence, model FROM products WHERE is_drop = 0").fetchall()
     customer_ids = [row[0] for row in conn.execute("SELECT id FROM customers")]
     # Some customers shop far more often than others.
     weights = [8 if i < 4 else 3 if i < 10 else 1 for i in range(len(customer_ids))]
 
+    # Yesterday has one clear best seller: 3 pairs of one listing, 1 pair of three other models.
+    star = rng.choice(product_rows)
+    others = []
+    for row in rng.sample(product_rows, len(product_rows)):
+        if row[2] != star[2] and row[2] not in [o[2] for o in others]:
+            others.append(row)
+    yesterday_baskets = [[star, others[0]], [star], [star, others[1]], [others[2]]]
+
     for days_ago in range(ORDER_DAYS - 1, -1, -1):  # the last 30 days, including today
         day = (now - timedelta(days=days_ago)).date()
-        for _ in range(ORDERS_PER_DAY):
+        day_start = datetime(day.year, day.month, day.day)
+        for n in range(ORDERS_PER_DAY):
             when = datetime(day.year, day.month, day.day, rng.randint(9, 19), rng.randint(0, 59), rng.randint(0, 59))
-            when = min(when, now - timedelta(minutes=rng.randint(1, 30)))  # no orders in the future
+            # No orders in the future, and each order stays on its own day.
+            when = max(day_start, min(when, now - timedelta(minutes=rng.randint(1, 30))))
             customer_id = rng.choices(customer_ids, weights)[0]
-            items = rng.sample(product_rows, rng.choice([1, 1, 1, 2]))
-            total = sum(price for _, price in items)
+            if days_ago == 1:
+                items = yesterday_baskets[n]
+            else:
+                items = rng.sample(product_rows, rng.choice([1, 1, 1, 2]))
+            total = sum(price for _, price, _ in items)
             cur = conn.execute(
                 "INSERT INTO orders (customer_id, created_at, total_pence, vat_pence, status)"
                 " VALUES (?, ?, ?, ?, ?)",
                 (customer_id, when.strftime("%Y-%m-%d %H:%M:%S"), total, vat_of(total),
                  "Dispatched" if days_ago > 2 else "Paid"),
             )
-            for product_id, price in items:
+            for product_id, price, _ in items:
                 conn.execute(
                     "INSERT INTO order_items (order_id, product_id, quantity, price_pence) VALUES (?, ?, 1, ?)",
                     (cur.lastrowid, product_id, price),

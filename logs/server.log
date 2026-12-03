@@ -1,4 +1,4 @@
-2026-11-28 09:47:02,114 INFO  [web] Colne Kicks starting: 1 worker, database=colne_kicks.db (SQLite)
+2026-11-28 09:47:02,114 INFO  [web] Colne Kicks starting: 8 workers, database=colne_kicks.db (SQLite)
 2026-11-28 09:47:37,346 INFO  [web] 192.0.2.140 "GET / HTTP/1.1" 200 44ms "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 2026-11-28 09:47:52,691 INFO  [web] 192.0.2.104 "GET /product/8 HTTP/1.1" 200 33ms "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
 2026-11-28 09:48:12,523 INFO  [web] 192.0.2.121 "GET / HTTP/1.1" 200 59ms "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
