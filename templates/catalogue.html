@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% from "_parts.html" import product_card %}
-{% block title %}Shop all trainers{% endblock %}
+{% block title %}{{ _("Shop all trainers") }}{% endblock %}
 {% block content %}
 <div class="wrap">
   <div class="page-head">
     <div>
-      <p class="eyebrow">Shop</p>
-      <h1 class="display">All trainers</h1>
-      <p>New and pre-owned pairs from Nike, Adidas, New Balance and Asics. Every pair is checked by our team in Colchester.</p>
+      <p class="eyebrow">{{ _("Shop") }}</p>
+      <h1 class="display">{{ _("All trainers") }}</h1>
+      <p>{{ _("New and pre-owned pairs from Nike, Adidas, New Balance and Asics. Every pair is checked by our team in Colchester.") }}</p>
     </div>
-    <p class="muted">{{ products | length }} pairs</p>
+    <p class="muted">{{ _("{n} pairs", n=products | length) }}</p>
   </div>
   <div class="grid">
     {% for p in products %}{{ product_card(p) }}{% endfor %}

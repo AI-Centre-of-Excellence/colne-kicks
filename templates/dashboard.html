@@ -22,9 +22,10 @@
   </div>
 
   <div class="tiles">
-    <div class="tile dark"><span>Revenue</span><strong>{{ stats.revenue | money }}</strong></div>
+    {# Pounds and euros are shown separately: one line for each currency we were paid in. #}
+    <div class="tile dark"><span>Revenue</span>{% for r in revenue %}<strong>{{ r.total | money(r.currency) }}</strong>{% else %}<strong>{{ 0 | money }}</strong>{% endfor %}</div>
     <div class="tile"><span>Orders</span><strong>{{ stats.orders }}</strong></div>
-    <div class="tile"><span>Average order</span><strong>{{ (stats.revenue // stats.orders if stats.orders else 0) | money }}</strong></div>
+    <div class="tile"><span>Average order</span>{% for r in revenue %}<strong>{{ (r.total // r.orders) | money(r.currency) }}</strong>{% else %}<strong>{{ 0 | money }}</strong>{% endfor %}</div>
     <div class="tile{% if queue %} flag{% endif %}"><span>Awaiting authentication</span><strong>{{ queue | length }}</strong></div>
   </div>
 
@@ -40,7 +41,7 @@
             <td class="mono">#{{ o.id }}</td>
             <td class="sub">{{ o.created_at[:16] }}</td>
             <td>{{ o.name }}</td>
-            <td class="num">{{ o.total_pence | money }}</td>
+            <td class="num">{{ o.total_pence | money(o.currency) }}</td>
             <td>{% if o.status == "Dispatched" %}<span class="badge ok">Dispatched</span>{% else %}<span class="badge wait">{{ o.status }}</span>{% endif %}</td>
           </tr>
           {% endfor %}

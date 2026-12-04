@@ -1,27 +1,30 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="{{ country.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Trainers{% endblock %} · Colne Kicks</title>
+  <title>{% block title %}{{ _("Trainers") }}{% endblock %} · Colne Kicks</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
   {% block header %}
   <div class="announce">
-    <span>Every pair authenticated</span><span>Free tracked UK delivery on every order</span><span>14-day returns</span>
+    <p class="announce-text"><span>{{ _("Every pair authenticated") }}</span><span>{{ _("Free tracked UK delivery on every order") }}</span><span>{{ _("14-day returns") }}</span></p>
+    <nav class="countries" aria-label="{{ _("Country") }}">
+      {% for c in countries %}<a href="{{ url_for('choose_country', code=c.code.lower(), next=back_to) }}" lang="{{ c.lang }}" title="{{ c.name }}" {% if c == country %}aria-current="true"{% endif %}>{{ c.switch }}</a>{% endfor %}
+    </nav>
   </div>
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="{{ url_for('home') }}" aria-label="Colne Kicks home">Colne <b>Kicks</b></a>
+      <a class="wordmark" href="{{ url_for('home') }}" aria-label="{{ _("Colne Kicks home") }}">Colne <b>Kicks</b></a>
       {% set here = request.endpoint %}
-      <nav class="nav" aria-label="Main">
-        <a href="{{ url_for('catalogue') }}" {% if here in ('catalogue', 'product_page') %}aria-current="page"{% endif %}>Shop</a>
-        <a href="{{ url_for('drops') }}" {% if here == 'drops' %}aria-current="page"{% endif %}>Drops</a>
-        <a href="{{ url_for('dashboard') }}">Staff</a>
+      <nav class="nav" aria-label="{{ _("Main") }}">
+        <a href="{{ url_for('catalogue') }}" {% if here in ('catalogue', 'product_page') %}aria-current="page"{% endif %}>{{ _("Shop") }}</a>
+        <a href="{{ url_for('drops') }}" {% if here == 'drops' %}aria-current="page"{% endif %}>{{ _("Drops") }}</a>
+        <a href="{{ url_for('dashboard') }}">{{ _("Staff") }}</a>
         {% set bag_count = session.basket.values() | sum if session.basket else 0 %}
         <a class="bag" href="{{ url_for('view_basket') }}" {% if here == 'view_basket' %}aria-current="page"{% endif %}>
-          Bag <span class="bag-count" aria-label="{{ bag_count }} {{ 'pair' if bag_count == 1 else 'pairs' }}">{{ bag_count }}</span>
+          {{ _("Bag") }} <span class="bag-count" aria-label="{{ _("{n} pair", n=bag_count) if bag_count == 1 else _("{n} pairs", n=bag_count) }}">{{ bag_count }}</span>
         </a>
       </nav>
     </div>
@@ -37,28 +40,28 @@
     <div class="wrap">
       <div class="footer-cols">
         <section>
-          <h2>About Colne Kicks</h2>
-          <p>We buy, check and sell trainers from our small shop in Colchester. Every pair is checked by hand before it is listed.</p>
+          <h2>{{ _("About Colne Kicks") }}</h2>
+          <p>{{ _("We buy, check and sell trainers from our small shop in Colchester. Every pair is checked by hand before it is listed.") }}</p>
         </section>
         <section>
-          <h2>Delivery</h2>
-          <p>Free tracked UK delivery on every order.</p>
-          <p>Sent within 1 working day.</p>
+          <h2>{{ _("Delivery") }}</h2>
+          <p>{{ _("Free tracked UK delivery on every order.") }}</p>
+          <p>{{ _("Sent within 1 working day.") }}</p>
         </section>
         <section>
-          <h2>Returns</h2>
-          <p>Return any pair within 14 days, unworn and with its tag on, for a full refund.</p>
+          <h2>{{ _("Returns") }}</h2>
+          <p>{{ _("Return any pair within 14 days, unworn and with its tag on, for a full refund.") }}</p>
         </section>
         <section>
-          <h2>Contact</h2>
+          <h2>{{ _("Contact") }}</h2>
           <p><a href="mailto:hello@colnekicks.example.com">hello@colnekicks.example.com</a></p>
-          <p>Shop open Tuesday to Saturday, 10:00 to 18:00.</p>
+          <p>{{ _("Shop open Tuesday to Saturday, 10:00 to 18:00.") }}</p>
         </section>
       </div>
       <p class="footer-mark" aria-hidden="true">Colne Kicks</p>
       <div class="footer-note">
-        <span>Colne Kicks is a fictional shop made for an AICOE workshop. All products, people and orders are made up.</span>
-        <span>Brand names are used as text only.</span>
+        <span>{{ _("Colne Kicks is a fictional shop made for an AICOE workshop. All products, people and orders are made up.") }}</span>
+        <span>{{ _("Brand names are used as text only.") }}</span>
       </div>
     </div>
   </footer>

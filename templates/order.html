@@ -1,18 +1,19 @@
 {% extends "base.html" %}
 {% from "_shoe.html" import shoe %}
-{% block title %}Order {{ order.id }} confirmed{% endblock %}
+{% block title %}{{ _("Order {id} confirmed", id=order.id) }}{% endblock %}
 {% block content %}
 <div class="wrap">
   <div class="page-head">
     <div class="confirm-head">
       <span class="confirm-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <div>
-        <p class="eyebrow">Order #{{ order.id }} · {{ order.status }}</p>
-        <h1 class="display">Order confirmed</h1>
+        <p class="eyebrow">{{ _("Order #{id}", id=order.id) }} · {{ _(order.status) }}</p>
+        <h1 class="display">{{ _("Order confirmed") }}</h1>
       </div>
     </div>
   </div>
 
+  {# Amounts are shown in the money the order was paid in. #}
   <div class="bag-layout">
     <ul class="lines">
       {% for i in items %}
@@ -21,27 +22,27 @@
         <div>
           <p class="eyebrow">{{ i.brand }}</p>
           <h3>{{ i.model }}</h3>
-          <p class="details">{{ i.colourway }} · UK {{ i.uk_size | size }} · Quantity {{ i.quantity }}</p>
+          <p class="details">{{ i.colourway }} · {{ size_label(i) }} · {{ _("Quantity {n}", n=i.quantity) }}</p>
         </div>
-        <p class="line-price money">{{ (i.price_pence * i.quantity) | money }}</p>
+        <p class="line-price money">{{ (i.price_pence * i.quantity) | money(order.currency) }}</p>
       </li>
       {% endfor %}
     </ul>
 
     <aside class="summary" aria-labelledby="paid-title">
-      <h2 id="paid-title">Payment</h2>
+      <h2 id="paid-title">{{ _("Payment") }}</h2>
       <dl class="sums">
-        <div><dt>Placed</dt><dd>{{ order.created_at[:16] }}</dd></div>
-        <div><dt>Includes VAT at 20%</dt><dd>{{ order.vat_pence | money }}</dd></div>
-        <div class="total"><dt>Total paid</dt><dd>{{ order.total_pence | money }}</dd></div>
+        <div><dt>{{ _("Placed") }}</dt><dd>{{ order.created_at[:16] }}</dd></div>
+        <div><dt>{{ _("Includes VAT at {rate}%", rate=vat_percent) }}</dt><dd>{{ order.vat_pence | money(order.currency) }}</dd></div>
+        <div class="total"><dt>{{ _("Total paid") }}</dt><dd>{{ order.total_pence | money(order.currency) }}</dd></div>
       </dl>
-      <h2>What happens next</h2>
+      <h2>{{ _("What happens next") }}</h2>
       <ol class="steps">
-        <li>We give your pair a final check in Colchester.</li>
-        <li>We send it within 1 working day, tracked.</li>
-        <li>You have 14 days to return it, unworn with the tag on.</li>
+        <li>{{ _("We give your pair a final check in Colchester.") }}</li>
+        <li>{{ _("We send it within 1 working day, tracked.") }}</li>
+        <li>{{ _("You have 14 days to return it, unworn with the tag on.") }}</li>
       </ol>
-      <a class="button block" href="{{ url_for('catalogue') }}">Keep shopping</a>
+      <a class="button block" href="{{ url_for('catalogue') }}">{{ _("Keep shopping") }}</a>
     </aside>
   </div>
 </div>
