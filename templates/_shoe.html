@@ -3,7 +3,7 @@
    Use shoe(p, decorative=True) when the words next to it already name the pair. #}
 {% macro shoe(p, decorative=False) %}
 {% set c = shoe_look(p) %}
-<svg class="shoe" viewBox="0 0 320 190" {% if decorative %}aria-hidden="true"{% else %}role="img" aria-label="Drawing of the {{ p.brand }} {{ p.model }} in {{ p.colourway }}"{% endif %}>
+<svg class="shoe" viewBox="0 0 320 190" {% if decorative %}aria-hidden="true"{% else %}role="img" aria-label="{{ _("Drawing of the {brand} {model} in {colourway}", brand=p.brand, model=p.model, colourway=p.colourway) }}"{% endif %}>
   <ellipse cx="164" cy="172" rx="140" ry="8" fill="currentColor" opacity=".12"/>
   <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
   {% if c.shape == "runner" %}

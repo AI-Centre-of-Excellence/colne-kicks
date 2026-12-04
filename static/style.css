@@ -96,8 +96,19 @@ main { min-height: 60vh; }
   text-transform: uppercase;
   text-align: center;
   padding: var(--s2) var(--s4);
+  /* the messages sit in the middle, the country switch on the right */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--s4);
 }
-.announce span + span::before { content: "·"; margin: 0 var(--s3); color: var(--on-ink-muted); }
+.announce-text { grid-column: 2; }
+.announce-text span + span::before { content: "·"; margin: 0 var(--s3); color: var(--on-ink-muted); }
+
+.countries { grid-column: 3; justify-self: end; display: flex; gap: var(--s1); }
+.countries a { color: var(--on-ink-muted); text-decoration: none; padding: 0 var(--s1); }
+.countries a:hover { color: var(--paper); }
+.countries a[aria-current] { color: var(--paper); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 .site-header { background: var(--paper); border-bottom: 2px solid var(--ink); position: sticky; top: 0; z-index: 10; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); min-height: 76px; }
@@ -437,7 +448,10 @@ main { min-height: 60vh; }
 
 @media (max-width: 860px) {
   .wrap { padding: 0 var(--s4); }
-  .announce span:not(:first-child) { display: none; }
+  .announce { grid-template-columns: 1fr auto; text-align: left; }
+  .announce-text { grid-column: 1; }
+  .countries { grid-column: 2; }
+  .announce-text span:not(:first-child) { display: none; }
   .site-header .wrap { flex-wrap: wrap; padding-top: var(--s2); padding-bottom: var(--s2); }
   .hero .wrap, .product, .bag-layout, .release, .login, .form .pair { grid-template-columns: 1fr; }
   .product-image { position: relative; top: 0; }

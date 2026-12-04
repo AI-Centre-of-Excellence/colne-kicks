@@ -6,8 +6,8 @@
 {% endmacro %}
 
 {% macro auth_badge(p) %}
-{% if p.authenticated %}<span class="badge ok">{{ tick() }} Authenticated</span>
-{% else %}<span class="badge wait">Awaiting check</span>{% endif %}
+{% if p.authenticated %}<span class="badge ok">{{ tick() }} {{ _("Authenticated") }}</span>
+{% else %}<span class="badge wait">{{ _("Awaiting check") }}</span>{% endif %}
 {% endmacro %}
 
 {# One pair in a grid of products. #}
@@ -15,16 +15,16 @@
 <a class="card{% if p.stock == 0 %} is-sold-out{% endif %}" href="{{ url_for('product_page', product_id=p.id) }}">
   <div class="card-image">
     {{ shoe(p, decorative=True) }}
-    <span class="badge line">{{ p.condition | condition }}</span>
-    {% if p.stock == 0 %}<span class="sold-out">Sold out</span>{% endif %}
+    <span class="badge line">{{ _(p.condition | condition) }}</span>
+    {% if p.stock == 0 %}<span class="sold-out">{{ _("Sold out") }}</span>{% endif %}
   </div>
   <div class="card-body">
     <p class="card-brand">{{ p.brand }}</p>
     <h3 class="card-model">{{ p.model }}</h3>
     <p class="card-colour">{{ p.colourway }}</p>
     <div class="card-meta">
-      <span class="card-size">UK {{ p.uk_size | size }}</span>
-      <span class="card-price money">{{ p.price_pence | money }}</span>
+      <span class="card-size">{{ size_label(p) }}</span>
+      <span class="card-price money">{{ p.price_pence | price }}</span>
     </div>
     <div class="card-check">{{ auth_badge(p) }}</div>
   </div>
@@ -33,10 +33,14 @@
 
 {# The current drop is a restock of the Colne Blue drop that sold out on Saturday 28 November. #}
 {% macro restock_status(drop) %}
-{% if drop.left > 0 %}<span class="status live">Restock live now</span>
-{% else %}<span class="status over">Restock sold out</span>{% endif %}
+{% if drop.left > 0 %}<span class="status live">{{ _("Restock live now") }}</span>
+{% else %}<span class="status over">{{ _("Restock sold out") }}</span>{% endif %}
 {% endmacro %}
 
+{# English names the UK sizes. The other languages name the EU sizes. #}
 {% macro restock_line(drop, limit) %}
-Sold out in 40 seconds on Saturday. {{ drop.total }} more pairs in UK {{ drop.pairs[0].uk_size | size }} to {{ drop.pairs[-1].uk_size | size }}, {{ limit }} per customer.
+{% set first, last = drop.pairs[0], drop.pairs[-1] %}
+{{ _("Sold out in 40 seconds on Saturday. {total} more pairs in UK {first} to {last}, {limit} per customer.",
+     total=drop.total, first=first.uk_size | size, last=last.uk_size | size,
+     first_eu=eu_size(first), last_eu=eu_size(last), limit=limit) }}
 {% endmacro %}
