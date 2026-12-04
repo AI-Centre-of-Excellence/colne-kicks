@@ -79,10 +79,20 @@ def choose_country(code):
     if code not in COUNTRIES:
         abort(404)
     session["country"] = code
-    back = request.args.get("next", "")
-    if not back.startswith("/") or back[1:2] in ("/", "\\"):   # only pages on this site
-        back = url_for("home")
-    return redirect(back)
+    return redirect(page_on_this_site(request.args.get("next", "")))
+
+
+def page_on_this_site(path):
+    """The page to go back to, if it is a page on this site. Otherwise the home page.
+
+    Refuses anything a browser could read as another site: "//host", "/\\host",
+    "https://host", and any space or control character, which browsers drop
+    from an address before reading it (so "/<tab>/host" would become "//host").
+    """
+    if (not path.startswith("/") or path[1:2] in ("/", "\\")
+            or any(ch.isspace() or not ch.isprintable() for ch in path)):
+        return url_for("home")
+    return path
 
 
 def country_paid_in():

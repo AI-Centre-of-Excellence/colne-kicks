@@ -51,7 +51,7 @@
   "including VAT": "TTC",
   "{n} pair per customer": "{n} paire par client",
   "Deadstock": "Neuf",
-  "{left} of {total} pairs left": "{left} paires restantes sur {total}",
+  "{left} of {total} pairs left": "Paires restantes\u00a0: {left} sur {total}",
   "Choose your UK size": "Choisissez votre pointure",
   "{n} left": "Plus que {n}",
   "Buy now · {price}": "Acheter · {price}",

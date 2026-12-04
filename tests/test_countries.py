@@ -13,6 +13,7 @@ import pytest
 
 from app import place_order
 from countries import CATALOGUES, COUNTRIES, EU_SIZES, euro_price, format_money, shoe_size
+from db import connect, init_db
 from seed import DROP, DROP_SIZES, SIZES, TRAINERS
 from shoes import CONDITIONS
 from test_shop import make_product
@@ -122,6 +123,22 @@ def test_eu_size_labels_only_wrap_before_the_bracket():
     assert shoe_size("Nike", 8, FR) == "EU\u00a042,5 (UK\u00a08)"
 
 
+# Each brand's men's size chart, written out by hand for UK 6, 6.5, 7 ... 11.5, 12.
+UK_SIZES = [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12]
+BRAND_CHARTS = {
+    "Nike": ["40", "40,5", "41", "42", "42,5", "43", "44", "44,5", "45", "45,5", "46", "47", "47,5"],
+    "Adidas": ["39 ⅓", "40", "40 ⅔", "41 ⅓", "42", "42 ⅔", "43 ⅓", "44", "44 ⅔", "45 ⅓", "46", "46 ⅔", "47 ⅓"],
+    "New Balance": ["39,5", "40", "40,5", "41,5", "42", "42,5", "43", "44", "44,5", "45", "45,5", "46,5", "47"],
+    "Asics": ["40", "40,5", "41,5", "42", "42,5", "43,5", "44", "44,5", "45", "46", "46,5", "47", "48"],
+}
+
+
+@pytest.mark.parametrize("brand", BRAND_CHARTS)
+def test_eu_size_tables_match_the_brand_charts(brand):
+    table = {uk: eu.replace("\u00a0", " ") for uk, eu in EU_SIZES[brand].items()}
+    assert table == dict(zip(UK_SIZES, BRAND_CHARTS[brand]))
+
+
 def test_every_brand_and_size_we_sell_has_an_eu_size():
     brands = {trainer[0] for trainer in TRAINERS} | {DROP[0]}
     for brand in brands:
@@ -149,7 +166,10 @@ def test_the_switch_returns_to_the_same_page(client):
     assert response.headers["Location"] == "/shop"
 
 
-@pytest.mark.parametrize("next_page", ["//evil.example.com", "https://evil.example.com", "/\\evil.example.com", ""])
+@pytest.mark.parametrize("next_page", [
+    "//evil.example.com", "https://evil.example.com", "/\\evil.example.com", "",
+    "/\t/evil.example.com", "/\n/evil.example.com", "/\r\nSet-Cookie: x=1", "/ /evil.example.com",
+])
 def test_the_switch_only_returns_to_this_shop(client, next_page):
     response = client.get("/country/fr", query_string={"next": next_page})
     assert response.headers["Location"] == "/"
@@ -248,17 +268,50 @@ def test_checkout_problem_is_explained_in_the_customers_language(client, conn):
     assert "Désolé, ce drop est limité à une paire par client." in page
 
 
+def test_euro_drop_order_is_recorded_in_euros(client, conn):
+    drop_id = make_product(conn, price_pence=14000, stock=10, is_drop=1)
+    choose(client, "it")
+    form = {"name": "Fan", "email": "fan@example.com", "product_id": drop_id, "country": "IT"}
+    assert client.post("/drops/checkout", data=form).status_code == 302
+    order = last_order(conn)
+    # £140 x 1.15 = €161, up to €165. VAT: 16500 x 22/122 = 2975.41.
+    assert (order["country"], order["currency"], order["total_pence"], order["vat_pence"]) == ("IT", "EUR", 16500, 2975)
+
+
 def test_dashboard_keeps_pounds_and_euros_apart(client, conn):
     product_id = make_product(conn)
     buy_on_website(client, product_id, "it")
     client.post("/staff/login", data={"username": "admin", "password": "admin123"})
     page = client.get("/staff").get_data(as_text=True)
-    assert "€140.00" in page  # the euro order, in its own line
-    uk_revenue = conn.execute(
-        "SELECT SUM(total_pence) FROM orders WHERE currency = 'GBP'"
+    # The one euro order is €140.00 in three places: revenue, average order, and its own row.
+    assert page.count("€140.00") == 3
+    uk_revenue, uk_orders = conn.execute(
+        "SELECT SUM(total_pence), COUNT(*) FROM orders WHERE currency = 'GBP'"
         " AND created_at >= datetime('now', 'localtime', '-30 days')"
-    ).fetchone()[0]
+    ).fetchone()
     assert format_money(uk_revenue, "GBP", "en-GB") in page
+    assert format_money(uk_revenue // uk_orders, "GBP", "en-GB") in page
+
+
+def test_old_database_gains_country_and_currency(tmp_path):
+    # The orders table as it was before the shop sold abroad, with one UK order in it.
+    conn = connect(str(tmp_path / "old.db"))
+    conn.executescript(
+        """CREATE TABLE orders (
+               id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, created_at TEXT NOT NULL,
+               total_pence INTEGER NOT NULL, vat_pence INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'Paid');
+           INSERT INTO orders (customer_id, created_at, total_pence, vat_pence)
+               VALUES (1, '2026-11-28 10:00:00', 12000, 2000);"""
+    )
+    init_db(conn)
+    init_db(conn)  # running it again changes nothing
+    old = conn.execute("SELECT country, currency, total_pence FROM orders WHERE id = 1").fetchone()
+    assert tuple(old) == ("GB", "GBP", 12000)
+    product_id = make_product(conn)
+    place_order(conn, "Test Buyer", "buyer@example.com", {product_id: 1}, DE)
+    new = last_order(conn)
+    assert (new["country"], new["currency"], new["total_pence"]) == ("DE", "EUR", 14000)
+    conn.close()
 
 
 # --- no English left on the translated pages ----------------------------------

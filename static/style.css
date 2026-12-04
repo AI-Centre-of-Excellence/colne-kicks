@@ -468,5 +468,6 @@ main { min-height: 60vh; }
   .specs { grid-template-columns: 1fr; }
   .specs div + div { border-left: 0; border-top: 1.5px solid var(--ink); }
   .sizes { grid-template-columns: repeat(2, 1fr); }
+  .nav { flex-wrap: wrap; }
   .nav a { font-size: 1rem; padding: var(--s2); }
 }
