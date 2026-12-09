@@ -90,6 +90,36 @@ def test_different_customers_can_each_buy_a_drop_pair(conn):
     assert stock_of(conn, product_id) == 8
 
 
+def test_drop_checkout_is_rate_limited_per_ip(client, conn):
+    from app import DROP_CHECKOUT_RATE_LIMIT
+
+    product_id = make_product(conn, stock=10, is_drop=1)
+    bot_env = {"REMOTE_ADDR": "203.0.113.7"}
+    for i in range(DROP_CHECKOUT_RATE_LIMIT):
+        resp = client.post(
+            "/drops/checkout",
+            data={"name": "Bot", "email": f"bot{i}@example.com", "product_id": str(product_id)},
+            environ_base=bot_env,
+        )
+        assert resp.status_code == 302
+
+    blocked = client.post(
+        "/drops/checkout",
+        data={"name": "Bot", "email": "bot_extra@example.com", "product_id": str(product_id)},
+        environ_base=bot_env,
+    )
+    assert blocked.status_code == 429
+    assert "wait" in blocked.get_data(as_text=True).lower()
+
+    # A normal customer from a different IP is not blocked.
+    normal = client.post(
+        "/drops/checkout",
+        data={"name": "Real Customer", "email": "real@example.com", "product_id": str(product_id)},
+        environ_base={"REMOTE_ADDR": "192.0.2.50"},
+    )
+    assert normal.status_code == 302
+
+
 # --- staff ----------------------------------------------------------------
 
 def test_dashboard_needs_login(client):

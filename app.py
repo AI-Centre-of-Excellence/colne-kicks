@@ -6,6 +6,8 @@ then open http://127.0.0.1:5000 in a browser.
 """
 
 import os
+import time
+from collections import defaultdict
 from datetime import datetime
 
 from flask import Flask, g, redirect, render_template, request, session, url_for
@@ -20,6 +22,22 @@ app.secret_key = "colne-kicks-dev-key"
 
 VAT_RATE = 0.20   # UK VAT is 20%. Our prices already include it.
 DROP_LIMIT = 1    # limited releases: one pair per customer
+DROP_CHECKOUT_RATE_LIMIT = 5
+DROP_CHECKOUT_WINDOW_SECS = 60
+_drop_checkout_attempts: dict[str, list[float]] = defaultdict(list)
+
+
+def _is_drop_checkout_rate_limited(ip: str, now: float | None = None) -> bool:
+    """Return True when `ip` has exceeded DROP_CHECKOUT_RATE_LIMIT in the last minute."""
+    now = time.monotonic() if now is None else now
+    cutoff = now - DROP_CHECKOUT_WINDOW_SECS
+    recent = [t for t in _drop_checkout_attempts[ip] if t > cutoff]
+    if len(recent) >= DROP_CHECKOUT_RATE_LIMIT:
+        _drop_checkout_attempts[ip] = recent
+        return True
+    recent.append(now)
+    _drop_checkout_attempts[ip] = recent
+    return False
 
 
 class CheckoutError(Exception):
@@ -265,6 +283,16 @@ def drops():
 
 @app.route("/drops/checkout", methods=["POST"])
 def drop_checkout():
+    client_ip = request.remote_addr or "unknown"
+    if _is_drop_checkout_rate_limited(client_ip):
+        return (
+            render_template(
+                "message.html",
+                title="Too many requests",
+                message="Too many drop checkout attempts. Please wait a minute and try again.",
+            ),
+            429,
+        )
     try:
         order_id = place_drop_order(
             get_db(), request.form["name"], request.form["email"], int(request.form["product_id"])
